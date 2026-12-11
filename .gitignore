@@ -1,0 +1,9 @@
+# Données MVTec AD (CC BY-NC-SA 4.0) : à télécharger avec src/download.py
+data/
+# Poids entraînés et statistiques PaDiM (régénérés par run_all.py)
+models/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.part

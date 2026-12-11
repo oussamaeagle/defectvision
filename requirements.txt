@@ -1,0 +1,10 @@
+# torch / torchvision CPU : pip install torch==2.3.0 torchvision==0.18.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.3.0
+torchvision==0.18.0
+numpy==1.26.4
+scikit-learn==1.4.2
+matplotlib==3.8.4
+Pillow
+pytest
+# démo optionnelle
+streamlit==1.45.*

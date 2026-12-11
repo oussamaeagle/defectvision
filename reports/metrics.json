@@ -1,0 +1,620 @@
+{
+  "config": {
+    "categories": [
+      "screw",
+      "metal_nut",
+      "grid",
+      "carpet"
+    ],
+    "ae_size": 128,
+    "padim_size": 224,
+    "eval_size": 224,
+    "val_fraction": 0.15,
+    "image_thr_quantile": 0.99,
+    "pixel_thr_quantile": 0.995,
+    "torch": "2.3.0+cpu",
+    "threads": 2
+  },
+  "best_ae_variant": {
+    "screw": "ae_l2",
+    "metal_nut": "ae_l2",
+    "grid": "ae_ssim",
+    "carpet": "ae_ssim"
+  },
+  "results": {
+    "screw": {
+      "meta": {
+        "n_test": 160,
+        "n_test_defect": 119,
+        "n_train": 272,
+        "n_val": 48
+      },
+      "ae_l2": {
+        "method": "ae_l2",
+        "image_auroc": 0.6673498667759787,
+        "pixel_auroc": 0.9617553850338229,
+        "image_threshold": 0.027163050789386037,
+        "pixel_threshold": 0.01301148273050786,
+        "detection": {
+          "threshold": 0.027163050789386037,
+          "tp": 15,
+          "fp": 0,
+          "fn": 104,
+          "tn": 41,
+          "precision": 1.0,
+          "recall": 0.12605042016806722,
+          "f1": 0.22388059701492538,
+          "false_alarm_rate": 0.0
+        },
+        "per_defect": {
+          "good": {
+            "n": 41,
+            "flagged": 0
+          },
+          "manipulated_front": {
+            "n": 24,
+            "flagged": 4
+          },
+          "scratch_head": {
+            "n": 24,
+            "flagged": 0
+          },
+          "scratch_neck": {
+            "n": 25,
+            "flagged": 5
+          },
+          "thread_side": {
+            "n": 23,
+            "flagged": 0
+          },
+          "thread_top": {
+            "n": 23,
+            "flagged": 6
+          }
+        },
+        "val_lo": 0.00025357803679071367,
+        "epochs_run": 15,
+        "train_minutes": 4.369137648741404
+      },
+      "ae_ssim": {
+        "method": "ae_ssim",
+        "image_auroc": 0.6337364213978275,
+        "pixel_auroc": 0.9564337447293831,
+        "image_threshold": 1.164528170824051,
+        "pixel_threshold": 0.9512334644794466,
+        "detection": {
+          "threshold": 1.164528170824051,
+          "tp": 10,
+          "fp": 5,
+          "fn": 109,
+          "tn": 36,
+          "precision": 0.6666666666666666,
+          "recall": 0.08403361344537816,
+          "f1": 0.1492537313432836,
+          "false_alarm_rate": 0.12195121951219512
+        },
+        "per_defect": {
+          "good": {
+            "n": 41,
+            "flagged": 5
+          },
+          "manipulated_front": {
+            "n": 24,
+            "flagged": 1
+          },
+          "scratch_head": {
+            "n": 24,
+            "flagged": 3
+          },
+          "scratch_neck": {
+            "n": 25,
+            "flagged": 4
+          },
+          "thread_side": {
+            "n": 23,
+            "flagged": 1
+          },
+          "thread_top": {
+            "n": 23,
+            "flagged": 1
+          }
+        },
+        "val_lo": 0.021400775760412216,
+        "epochs_run": 10,
+        "train_minutes": 4.574395779768626
+      },
+      "padim": {
+        "method": "padim",
+        "image_auroc": 0.7784382045501127,
+        "pixel_auroc": 0.9777754043438989,
+        "image_threshold": 20.34616243362427,
+        "pixel_threshold": 13.679343943595907,
+        "detection": {
+          "threshold": 20.34616243362427,
+          "tp": 10,
+          "fp": 0,
+          "fn": 109,
+          "tn": 41,
+          "precision": 1.0,
+          "recall": 0.08403361344537816,
+          "f1": 0.1550387596899225,
+          "false_alarm_rate": 0.0
+        },
+        "per_defect": {
+          "good": {
+            "n": 41,
+            "flagged": 0
+          },
+          "manipulated_front": {
+            "n": 24,
+            "flagged": 3
+          },
+          "scratch_head": {
+            "n": 24,
+            "flagged": 1
+          },
+          "scratch_neck": {
+            "n": 25,
+            "flagged": 5
+          },
+          "thread_side": {
+            "n": 23,
+            "flagged": 0
+          },
+          "thread_top": {
+            "n": 23,
+            "flagged": 1
+          }
+        },
+        "val_lo": 5.358546018600464,
+        "fit_seconds": 23.624950885772705
+      }
+    },
+    "metal_nut": {
+      "meta": {
+        "n_test": 115,
+        "n_test_defect": 93,
+        "n_train": 187,
+        "n_val": 33
+      },
+      "ae_l2": {
+        "method": "ae_l2",
+        "image_auroc": 0.6060606060606061,
+        "pixel_auroc": 0.9171904983581765,
+        "image_threshold": 0.06401311576366424,
+        "pixel_threshold": 0.02185643406584863,
+        "detection": {
+          "threshold": 0.06401311576366424,
+          "tp": 17,
+          "fp": 0,
+          "fn": 76,
+          "tn": 22,
+          "precision": 1.0,
+          "recall": 0.1827956989247312,
+          "f1": 0.3090909090909091,
+          "false_alarm_rate": 0.0
+        },
+        "per_defect": {
+          "bent": {
+            "n": 25,
+            "flagged": 4
+          },
+          "color": {
+            "n": 22,
+            "flagged": 0
+          },
+          "flip": {
+            "n": 23,
+            "flagged": 13
+          },
+          "good": {
+            "n": 22,
+            "flagged": 0
+          },
+          "scratch": {
+            "n": 23,
+            "flagged": 0
+          }
+        },
+        "val_lo": 0.002390428795479238,
+        "epochs_run": 12,
+        "train_minutes": 4.752161133289337
+      },
+      "ae_ssim": {
+        "method": "ae_ssim",
+        "image_auroc": 0.6031280547409579,
+        "pixel_auroc": 0.9210786743496271,
+        "image_threshold": 1.2404558658599854,
+        "pixel_threshold": 0.8884959691762925,
+        "detection": {
+          "threshold": 1.2404558658599854,
+          "tp": 26,
+          "fp": 2,
+          "fn": 67,
+          "tn": 20,
+          "precision": 0.9285714285714286,
+          "recall": 0.27956989247311825,
+          "f1": 0.42975206611570244,
+          "false_alarm_rate": 0.09090909090909091
+        },
+        "per_defect": {
+          "bent": {
+            "n": 25,
+            "flagged": 2
+          },
+          "color": {
+            "n": 22,
+            "flagged": 0
+          },
+          "flip": {
+            "n": 23,
+            "flagged": 23
+          },
+          "good": {
+            "n": 22,
+            "flagged": 2
+          },
+          "scratch": {
+            "n": 23,
+            "flagged": 1
+          }
+        },
+        "val_lo": 0.10102856159210205,
+        "epochs_run": 12,
+        "train_minutes": 4.513902807235718
+      },
+      "padim": {
+        "method": "padim",
+        "image_auroc": 0.9740957966764419,
+        "pixel_auroc": 0.977614342722596,
+        "image_threshold": 16.167007827758788,
+        "pixel_threshold": 10.71101046562195,
+        "detection": {
+          "threshold": 16.167007827758788,
+          "tp": 73,
+          "fp": 1,
+          "fn": 20,
+          "tn": 21,
+          "precision": 0.9864864864864865,
+          "recall": 0.7849462365591398,
+          "f1": 0.8742514970059879,
+          "false_alarm_rate": 0.045454545454545456
+        },
+        "per_defect": {
+          "bent": {
+            "n": 25,
+            "flagged": 20
+          },
+          "color": {
+            "n": 22,
+            "flagged": 18
+          },
+          "flip": {
+            "n": 23,
+            "flagged": 23
+          },
+          "good": {
+            "n": 22,
+            "flagged": 1
+          },
+          "scratch": {
+            "n": 23,
+            "flagged": 12
+          }
+        },
+        "val_lo": 5.806410074234009,
+        "fit_seconds": 15.759324550628662
+      }
+    },
+    "grid": {
+      "meta": {
+        "n_test": 78,
+        "n_test_defect": 57,
+        "n_train": 224,
+        "n_val": 40
+      },
+      "ae_l2": {
+        "method": "ae_l2",
+        "image_auroc": 0.7201336675020885,
+        "pixel_auroc": 0.6183167779884566,
+        "image_threshold": 0.07194714687764645,
+        "pixel_threshold": 0.04381643567234275,
+        "detection": {
+          "threshold": 0.07194714687764645,
+          "tp": 0,
+          "fp": 0,
+          "fn": 57,
+          "tn": 21,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_alarm_rate": 0.0
+        },
+        "per_defect": {
+          "bent": {
+            "n": 12,
+            "flagged": 0
+          },
+          "broken": {
+            "n": 12,
+            "flagged": 0
+          },
+          "glue": {
+            "n": 11,
+            "flagged": 0
+          },
+          "good": {
+            "n": 21,
+            "flagged": 0
+          },
+          "metal_contamination": {
+            "n": 11,
+            "flagged": 0
+          },
+          "thread": {
+            "n": 11,
+            "flagged": 0
+          }
+        },
+        "val_lo": 0.018438760191202164,
+        "epochs_run": 11,
+        "train_minutes": 4.786537579695383
+      },
+      "ae_ssim": {
+        "method": "ae_ssim",
+        "image_auroc": 0.7360066833751044,
+        "pixel_auroc": 0.499154905208452,
+        "image_threshold": 1.1828787624835968,
+        "pixel_threshold": 1.0026508253812787,
+        "detection": {
+          "threshold": 1.1828787624835968,
+          "tp": 1,
+          "fp": 0,
+          "fn": 56,
+          "tn": 21,
+          "precision": 1.0,
+          "recall": 0.017543859649122806,
+          "f1": 0.034482758620689655,
+          "false_alarm_rate": 0.0
+        },
+        "per_defect": {
+          "bent": {
+            "n": 12,
+            "flagged": 0
+          },
+          "broken": {
+            "n": 12,
+            "flagged": 0
+          },
+          "glue": {
+            "n": 11,
+            "flagged": 1
+          },
+          "good": {
+            "n": 21,
+            "flagged": 0
+          },
+          "metal_contamination": {
+            "n": 11,
+            "flagged": 0
+          },
+          "thread": {
+            "n": 11,
+            "flagged": 0
+          }
+        },
+        "val_lo": 0.9174417555332184,
+        "epochs_run": 13,
+        "train_minutes": 4.616463927427928
+      },
+      "padim": {
+        "method": "padim",
+        "image_auroc": 0.9557226399331663,
+        "pixel_auroc": 0.9163431697096015,
+        "image_threshold": 10.636783075332641,
+        "pixel_threshold": 8.940630564689624,
+        "detection": {
+          "threshold": 10.636783075332641,
+          "tp": 47,
+          "fp": 0,
+          "fn": 10,
+          "tn": 21,
+          "precision": 1.0,
+          "recall": 0.8245614035087719,
+          "f1": 0.9038461538461539,
+          "false_alarm_rate": 0.0
+        },
+        "per_defect": {
+          "bent": {
+            "n": 12,
+            "flagged": 11
+          },
+          "broken": {
+            "n": 12,
+            "flagged": 12
+          },
+          "glue": {
+            "n": 11,
+            "flagged": 7
+          },
+          "good": {
+            "n": 21,
+            "flagged": 0
+          },
+          "metal_contamination": {
+            "n": 11,
+            "flagged": 9
+          },
+          "thread": {
+            "n": 11,
+            "flagged": 8
+          }
+        },
+        "val_lo": 6.796545743942261,
+        "fit_seconds": 16.857344150543213
+      }
+    },
+    "carpet": {
+      "meta": {
+        "n_test": 117,
+        "n_test_defect": 89,
+        "n_train": 238,
+        "n_val": 42
+      },
+      "ae_l2": {
+        "method": "ae_l2",
+        "image_auroc": 0.4923756019261637,
+        "pixel_auroc": 0.7455427152294247,
+        "image_threshold": 0.018511671731248475,
+        "pixel_threshold": 0.010784053131937976,
+        "detection": {
+          "threshold": 0.018511671731248475,
+          "tp": 12,
+          "fp": 0,
+          "fn": 77,
+          "tn": 28,
+          "precision": 1.0,
+          "recall": 0.1348314606741573,
+          "f1": 0.23762376237623764,
+          "false_alarm_rate": 0.0
+        },
+        "per_defect": {
+          "color": {
+            "n": 19,
+            "flagged": 8
+          },
+          "cut": {
+            "n": 17,
+            "flagged": 2
+          },
+          "good": {
+            "n": 28,
+            "flagged": 0
+          },
+          "hole": {
+            "n": 17,
+            "flagged": 1
+          },
+          "metal_contamination": {
+            "n": 17,
+            "flagged": 0
+          },
+          "thread": {
+            "n": 19,
+            "flagged": 1
+          }
+        },
+        "val_lo": 0.006587546784430742,
+        "epochs_run": 15,
+        "train_minutes": 3.7924227118492126
+      },
+      "ae_ssim": {
+        "method": "ae_ssim",
+        "image_auroc": 0.5056179775280899,
+        "pixel_auroc": 0.7651639967489239,
+        "image_threshold": 1.5467871236801147,
+        "pixel_threshold": 1.3871779602766037,
+        "detection": {
+          "threshold": 1.5467871236801147,
+          "tp": 6,
+          "fp": 1,
+          "fn": 83,
+          "tn": 27,
+          "precision": 0.8571428571428571,
+          "recall": 0.06741573033707865,
+          "f1": 0.12499999999999999,
+          "false_alarm_rate": 0.03571428571428571
+        },
+        "per_defect": {
+          "color": {
+            "n": 19,
+            "flagged": 1
+          },
+          "cut": {
+            "n": 17,
+            "flagged": 2
+          },
+          "good": {
+            "n": 28,
+            "flagged": 1
+          },
+          "hole": {
+            "n": 17,
+            "flagged": 2
+          },
+          "metal_contamination": {
+            "n": 17,
+            "flagged": 0
+          },
+          "thread": {
+            "n": 19,
+            "flagged": 1
+          }
+        },
+        "val_lo": 0.4500676244497299,
+        "epochs_run": 15,
+        "train_minutes": 4.567677211761475
+      },
+      "padim": {
+        "method": "padim",
+        "image_auroc": 0.9751203852327448,
+        "pixel_auroc": 0.9893140896901521,
+        "image_threshold": 11.431633434295653,
+        "pixel_threshold": 7.7123235988616905,
+        "detection": {
+          "threshold": 11.431633434295653,
+          "tp": 81,
+          "fp": 1,
+          "fn": 8,
+          "tn": 27,
+          "precision": 0.9878048780487805,
+          "recall": 0.9101123595505618,
+          "f1": 0.9473684210526315,
+          "false_alarm_rate": 0.03571428571428571
+        },
+        "per_defect": {
+          "color": {
+            "n": 19,
+            "flagged": 16
+          },
+          "cut": {
+            "n": 17,
+            "flagged": 17
+          },
+          "good": {
+            "n": 28,
+            "flagged": 1
+          },
+          "hole": {
+            "n": 17,
+            "flagged": 17
+          },
+          "metal_contamination": {
+            "n": 17,
+            "flagged": 15
+          },
+          "thread": {
+            "n": 19,
+            "flagged": 16
+          }
+        },
+        "val_lo": 5.588208436965942,
+        "fit_seconds": 33.42158222198486
+      }
+    }
+  },
+  "mean": {
+    "ae_l2": {
+      "image_auroc": 0.6214799355662092,
+      "pixel_auroc": 0.8107013441524702
+    },
+    "ae_ssim": {
+      "image_auroc": 0.6196222842604949,
+      "pixel_auroc": 0.7854578302590964
+    },
+    "padim": {
+      "image_auroc": 0.9208442565981164,
+      "pixel_auroc": 0.965261751616562
+    }
+  }
+}
